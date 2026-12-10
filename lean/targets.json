@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-050929-1AC8-baricz-bhayo-vuorinen-2015-arcsinh-turan",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real $r>0$ and $0<x<1$, define the generalized inverse hyperbolic sine by\n\n$$\n\\operatorname{arcsinh}_r(x)=\\int_0^x (1+t^r)^{-1/r}\\,dt.\n$$\n\nDoes the strict Turán inequality below hold for every real $p>1$ and every real $x\\in(0,1)$?\n\n$$\n\\bigl(\\operatorname{arcsinh}_p(x)\\bigr)^2\n> \\operatorname{arcsinh}_{p-1}(x)\\operatorname{arcsinh}_{p+1}(x).\n$$",
+          "title": "Baricz–Bhayo–Vuorinen Conjecture 2.4 on the Turán inequality for generalized arcsinh",
+          "value": "The inequality compares the value at the central parameter $p$ with the geometric mean of the values at the neighboring parameters $p-1$ and $p+1$, with the argument $x$ held fixed."
+        },
+        "zh": {
+          "statement": "对实数 $r>0$ 和 $0<x<1$，定义广义反双曲正弦\n\n$$\n\\operatorname{arcsinh}_r(x)=\\int_0^x (1+t^r)^{-1/r}\\,dt.\n$$\n\n对每个实数 $p>1$ 和每个实数 $x\\in(0,1)$，下列严格 Turán 不等式是否成立？\n\n$$\n\\bigl(\\operatorname{arcsinh}_p(x)\\bigr)^2\n> \\operatorname{arcsinh}_{p-1}(x)\\operatorname{arcsinh}_{p+1}(x).\n$$",
+          "title": "Baricz–Bhayo–Vuorinen 猜想 2.4 中广义反双曲正弦的 Turán 不等式",
+          "value": "固定自变量 $x$ 后，这一不等式比较中心参数 $p$ 处的函数值与相邻参数 $p-1$、$p+1$ 处函数值的几何平均。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Árpád Baricz",
+          "Barkat Ali Bhayo",
+          "Matti Vuorinen"
+        ],
+        "locator": "§2, printed p. 306 (PDF p. 4), Conjecture 2.4, the Turán inequality after “In particular”.",
+        "path": "README.md",
+        "prior_credit": "Baricz, Bhayo and Vuorinen posed the unit-step inequality in the journal version of Conjecture 2.4. The fixed TrureTuring theorem proves it on the full printed domain.",
+        "revision": "0d4864f79554bc8549ccc3b0e31f3e83e7e74028",
+        "sha256": "7d65f73ef1eaf2e1074e8334f68d8774831e49913027a110042aa4bde822aab4"
+      },
+      "state": "preparing",
+      "target_digest": "1cf769d60937fe9739b93ec53e8019836f03d4d996c83a7529b81372c0c619da"
+    }
+  }
 }
