@@ -24,6 +24,30 @@
           "value": "固定自变量 $x$ 后，这一不等式比较中心参数 $p$ 处的函数值与相邻参数 $p-1$、$p+1$ 处函数值的几何平均。"
         }
       },
+      "review": {
+        "boundary_cases": "The source excludes p = 1 and the arguments x = 0 and x = 1. The integral itself starts at t = 0, where t^r = 0 for r > 0 and the integrand equals 1.",
+        "correspondence": {
+          "conclusion": "At the same x, the square of the value at p strictly exceeds the product of the values at p − 1 and p + 1. The target puts the product first and uses the strict less-than sign.",
+          "correspondence": "The frozen English text matches the submitted English translation and the frozen Lean file matches the submitted Lean bytes. The Chinese text carries the same defining integral, universal real quantifiers, open bounds and strict comparison.",
+          "definitions": "The one-parameter function integrates (1 + t^r)^(-1/r) from 0 to x. The target uses the real interval integral and explicitly applies Real.rpow twice.",
+          "hypotheses": "Both p and x range over the reals. The constraints are p > 1 and 0 < x < 1, which also ensure that p − 1, p and p + 1 are positive.",
+          "reviewer": "site-review-GykjAXcHYk6pKxIxIeEouxjnLgvfHwzHp3kOCOeLKV8",
+          "scope": "The target covers the displayed Turán assertion in the second sentence of Conjecture 2.4. The first sentence asks about ordinary strict concavity, which has its own target and separate upstream result.",
+          "source_statement": "The source is the display introduced by In particular in Conjecture 2.4, §2, Filomat 29(2), printed page 306. The defining integral is on printed page 304 in §1."
+        },
+        "dependencies": "The target imports only Mathlib and defines the family through real powers and a real interval integral. The pinned TrureTuring theorem is used by the proof file after the target is admitted.",
+        "domains": "Every real p above 1 and every real x in (0,1) are covered. For each of the three positive exponent parameters r, the integral uses real t between 0 and x.",
+        "evidence": {
+          "audit_sha256": "85adcf2651906d2ed70eef83f1a4c58f251320849b88fdddcf6d4c1bc1e318b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8b671dd0f936c9cc2c332387aa791b5203b74dd78d49aa52c4286ed6249735d"
+        },
+        "nonvacuity": "The pair p = 2 and x = 1/2 meets all three strict hypotheses. Its three parameter values are 1, 2 and 3, so the defining integrals have positive continuous integrands over a nondegenerate interval.",
+        "preparer": "site-publication-0d4864f79554bc8549ccc3b0e31f3e83e7e74028",
+        "reviewer": "site-review-GykjAXcHYk6pKxIxIeEouxjnLgvfHwzHp3kOCOeLKV8",
+        "source_sha256": "7d65f73ef1eaf2e1074e8334f68d8774831e49913027a110042aa4bde822aab4",
+        "target_digest": "1cf769d60937fe9739b93ec53e8019836f03d4d996c83a7529b81372c0c619da"
+      },
       "source": {
         "authors": [
           "Árpád Baricz",
@@ -36,7 +60,7 @@
         "revision": "0d4864f79554bc8549ccc3b0e31f3e83e7e74028",
         "sha256": "7d65f73ef1eaf2e1074e8334f68d8774831e49913027a110042aa4bde822aab4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1cf769d60937fe9739b93ec53e8019836f03d4d996c83a7529b81372c0c619da"
     }
   }
