@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At t = 0 the inner power is zero because r > 0, so the outer base and integrand equal 1. At t = x the base remains positive.",
+      "clause": "arcsinh-integral",
+      "conclusion": "At a fixed x the local Lean function returns the journal integral, giving each of the three function values used in the Turán comparison.",
+      "definitions": "The interval integral starts at zero and ends at x. The inner Real.rpow takes t and r, and the outer Real.rpow takes 1 plus that value and exponent −1/r.",
+      "dependencies": "The defining expression uses real powers and the interval integral from Mathlib. The alternative hypergeometric expression in the journal describes the same function.",
+      "hypotheses": "The printed definition uses r > 0 and 0 < x < 1. The hypotheses in the Lean target imply these bounds at each of its three instances.",
+      "nonvacuity": "At p = 2 and x = 1/2 the target uses r equal to 1, 2 and 3, giving well-defined integrals over a positive-length interval.",
+      "quantifiers": "The real parameter r in the definition is used at p − 1, p and p + 1 for each admissible real pair p and x.",
+      "scope_and_credit": "Section 1 of the Filomat article by Baricz, Bhayo and Vuorinen defines the one-parameter inverse hyperbolic sine on printed page 304.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict guards exclude p = 1, x = 0 and x = 1. This also excludes the zero shifted parameter that would arise at p = 1.",
+      "clause": "real-domain",
+      "conclusion": "The comparison must hold for every pair satisfying these bounds, including noninteger choices of the parameter and argument.",
+      "definitions": "The domain of x is the intersection of the two strict half-lines, and the three parameters are obtained by shifts of minus one, zero and plus one from p.",
+      "dependencies": "Real order and shifting by one are sufficient to infer positivity of all three parameters. The domain imposes no further mathematical hypothesis.",
+      "hypotheses": "Lean spells p > 1 as 1 < p and x ∈ (0,1) as 0 < x followed by x < 1. The positivity stated in the README follows by real arithmetic.",
+      "nonvacuity": "The explicit choice p = 2 and x = 1/2 satisfies all the guards, and both variables range over nonempty real intervals.",
+      "quantifiers": "Conjecture 2.4 calls for all real p greater than 1 at each real x in (0,1). Lean binds both p and x universally before the hypotheses.",
+      "scope_and_credit": "The universal domain belongs to the Turán assertion printed by Baricz, Bhayo and Vuorinen in the second sentence of Conjecture 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality would fail the strict assertion. The printed bounds restrict the target to p > 1 and 0 < x < 1, so the endpoint x = 0 is outside the claim.",
+      "clause": "strict-unit-step-turan",
+      "conclusion": "The source has the square strictly greater than the neighboring product. Lean expresses the same order with the product strictly less than the square.",
+      "definitions": "The outer squared expression is the value of the same integral family at p. The two factors use the family at the shifted parameters p − 1 and p + 1.",
+      "dependencies": "The comparison in the target uses the local integral and ordinary real multiplication, squaring and order. The cited TrureTuring proof unfolds the same integral.",
+      "hypotheses": "Each shifted parameter is strictly positive since p > 1. The bound 0 < x < 1 applies to the common argument of all three values.",
+      "nonvacuity": "The three function values at p = 2 and x = 1/2 come from genuine integrals with the same positive upper endpoint and distinct parameters 1, 2 and 3.",
+      "quantifiers": "For each real p > 1 and real x in (0,1), three integral values are compared with x held fixed across all of them.",
+      "scope_and_credit": "Baricz, Bhayo and Vuorinen posed this unit-step assertion on printed page 306. The pinned TrureTuring result proves this assertion. Ordinary strict concavity is the separately stated first sentence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8b671dd0f936c9cc2c332387aa791b5203b74dd78d49aa52c4286ed6249735d",
+  "repository": "lean4human/L4H-20261210-050929-1AC8-baricz-bhayo-vuorinen-2015-arcsinh-turan",
+  "reviewer_operation": "site-review-GykjAXcHYk6pKxIxIeEouxjnLgvfHwzHp3kOCOeLKV8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The integral and its domain on printed page 304 and the universal hypotheses and displayed strict inequality on printed page 306 account for every obligation of the unit-step assertion in Conjecture 2.4. The frozen README includes all three clauses, and the Lean target includes the same function and full printed parameter range. The opening ordinary strict concavity conjecture and the five inequalities of Conjecture 2.5 have separate mathematical claims.",
+  "source_digest": "7d65f73ef1eaf2e1074e8334f68d8774831e49913027a110042aa4bde822aab4",
+  "target_id": "proposition"
+}

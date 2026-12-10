@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $r>0$ and $0<x<1$, define the generalized inverse hyperbolic sine by\n\n$$\n\\operatorname{arcsinh}_r(x)=\\int_0^x (1+t^r)^{-1/r}\\,dt.\n$$",
+      "id": "arcsinh-integral",
+      "lean_fragment": "let arcsinh (r : ℝ) : ℝ :=\n      ∫ t in (0 : ℝ)..x, Real.rpow (1 + Real.rpow t r) (-1 / r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real numbers $p$ and $x$ satisfy $p>1$ and $0<x<1$. In particular, the three parameters $p-1,p,p+1$ are positive.",
+      "id": "real-domain",
+      "lean_fragment": "∀ p x : ℝ, 1 < p → 0 < x → x < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the strict Turán inequality below hold for every real $p>1$ and every real $x\\in(0,1)$?\n\n$$\n\\bigl(\\operatorname{arcsinh}_p(x)\\bigr)^2\n> \\operatorname{arcsinh}_{p-1}(x)\\operatorname{arcsinh}_{p+1}(x).\n$$",
+      "id": "strict-unit-step-turan",
+      "lean_fragment": "arcsinh (p - 1) * arcsinh (p + 1) < arcsinh p ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0d4864f79554bc8549ccc3b0e31f3e83e7e74028",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the strict unit-step comparison using the defining interval integral for each parameter and the full domain printed in the journal.",
+      "credit": "Árpád Baricz, Barkat Ali Bhayo and Matti Vuorinen posed the inequality in Conjecture 2.4 of their 2015 Filomat article. The fixed TrureTuring declaration supplies the subsequent formal proof.",
+      "motivation": "For a fixed argument x, the inequality compares the central value of the generalized inverse hyperbolic sine with the geometric mean of the values at its neighboring real parameters.",
+      "statement": "For real $r>0$ and $0<x<1$, define the generalized inverse hyperbolic sine by\n\n$$\n\\operatorname{arcsinh}_r(x)=\\int_0^x (1+t^r)^{-1/r}\\,dt.\n$$\n\nDoes the strict Turán inequality below hold for every real $p>1$ and every real $x\\in(0,1)$?\n\n$$\n\\bigl(\\operatorname{arcsinh}_p(x)\\bigr)^2\n> \\operatorname{arcsinh}_{p-1}(x)\\operatorname{arcsinh}_{p+1}(x).\n$$",
+      "title": "Baricz–Bhayo–Vuorinen Conjecture 2.4 on the Turán inequality for generalized arcsinh"
+    },
+    "zh": {
+      "contribution": "Lean 命题使用三个参数下的定义积分，形式化论文完整定义域内的严格单位步长 Turán 不等式。",
+      "credit": "Árpád Baricz、Barkat Ali Bhayo 和 Matti Vuorinen 在 2015 年的 Filomat 论文猜想 2.4 中提出该不等式。所引固定版本的 TrureTuring 声明给出后续形式化证明。",
+      "motivation": "固定自变量 x 后，这条不等式比较广义反双曲正弦在中心参数处的值和在左右两个相邻参数处的值的几何平均。",
+      "statement": "对实数 $r>0$ 和 $0<x<1$，定义广义反双曲正弦\n\n$$\n\\operatorname{arcsinh}_r(x)=\\int_0^x (1+t^r)^{-1/r}\\,dt.\n$$\n\n对每个实数 $p>1$ 和每个实数 $x\\in(0,1)$，下列严格 Turán 不等式是否成立？\n\n$$\n\\bigl(\\operatorname{arcsinh}_p(x)\\bigr)^2\n> \\operatorname{arcsinh}_{p-1}(x)\\operatorname{arcsinh}_{p+1}(x).\n$$",
+      "title": "Baricz–Bhayo–Vuorinen 猜想 2.4 中广义反双曲正弦的 Turán 不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-050929-1AC8-baricz-bhayo-vuorinen-2015-arcsinh-turan",
+  "review_scope": {
+    "boundary_cases": "The source excludes p = 1 and the arguments x = 0 and x = 1. The integral itself starts at t = 0, where t^r = 0 for r > 0 and the integrand equals 1.",
+    "correspondence": {
+      "conclusion": "At the same x, the square of the value at p strictly exceeds the product of the values at p − 1 and p + 1. The target puts the product first and uses the strict less-than sign.",
+      "correspondence": "The frozen English text matches the submitted English translation and the frozen Lean file matches the submitted Lean bytes. The Chinese text carries the same defining integral, universal real quantifiers, open bounds and strict comparison.",
+      "definitions": "The one-parameter function integrates (1 + t^r)^(-1/r) from 0 to x. The target uses the real interval integral and explicitly applies Real.rpow twice.",
+      "hypotheses": "Both p and x range over the reals. The constraints are p > 1 and 0 < x < 1, which also ensure that p − 1, p and p + 1 are positive.",
+      "reviewer": "site-review-GykjAXcHYk6pKxIxIeEouxjnLgvfHwzHp3kOCOeLKV8",
+      "scope": "The target covers the displayed Turán assertion in the second sentence of Conjecture 2.4. The first sentence asks about ordinary strict concavity, which has its own target and separate upstream result.",
+      "source_statement": "The source is the display introduced by In particular in Conjecture 2.4, §2, Filomat 29(2), printed page 306. The defining integral is on printed page 304 in §1."
+    },
+    "dependencies": "The target imports only Mathlib and defines the family through real powers and a real interval integral. The pinned TrureTuring theorem is used by the proof file after the target is admitted.",
+    "domains": "Every real p above 1 and every real x in (0,1) are covered. For each of the three positive exponent parameters r, the integral uses real t between 0 and x.",
+    "nonvacuity": "The pair p = 2 and x = 1/2 meets all three strict hypotheses. Its three parameter values are 1, 2 and 3, so the defining integrals have positive continuous integrands over a nondegenerate interval.",
+    "preparer": "site-publication-0d4864f79554bc8549ccc3b0e31f3e83e7e74028",
+    "reviewer": "site-review-GykjAXcHYk6pKxIxIeEouxjnLgvfHwzHp3kOCOeLKV8",
+    "source_sha256": "7d65f73ef1eaf2e1074e8334f68d8774831e49913027a110042aa4bde822aab4",
+    "target_digest": "1cf769d60937fe9739b93ec53e8019836f03d4d996c83a7529b81372c0c619da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Árpád Baricz",
+      "Barkat Ali Bhayo",
+      "Matti Vuorinen"
+    ],
+    "locator": "§2, printed p. 306 (PDF p. 4), Conjecture 2.4, the Turán inequality after “In particular”.",
+    "path": "README.md",
+    "prior_credit": "Baricz, Bhayo and Vuorinen posed the unit-step inequality in the journal version of Conjecture 2.4. The fixed TrureTuring theorem proves it on the full printed domain.",
+    "revision": "0d4864f79554bc8549ccc3b0e31f3e83e7e74028",
+    "sha256": "7d65f73ef1eaf2e1074e8334f68d8774831e49913027a110042aa4bde822aab4"
+  },
+  "source_digest": "7d65f73ef1eaf2e1074e8334f68d8774831e49913027a110042aa4bde822aab4",
+  "sources": {
+    "README.md": {
+      "sha256": "7d65f73ef1eaf2e1074e8334f68d8774831e49913027a110042aa4bde822aab4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p x : ℝ, 1 < p → 0 < x → x < 1 →\n    let arcsinh (r : ℝ) : ℝ :=\n      ∫ t in (0 : ℝ)..x, Real.rpow (1 + Real.rpow t r) (-1 / r)\n    arcsinh (p - 1) * arcsinh (p + 1) < arcsinh p ^ 2\n",
+    "state": "preparing",
+    "target_digest": "1cf769d60937fe9739b93ec53e8019836f03d4d996c83a7529b81372c0c619da"
+  },
+  "target_id": "proposition"
+}
